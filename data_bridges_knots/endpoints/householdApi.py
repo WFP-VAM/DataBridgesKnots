@@ -25,7 +25,7 @@ class HouseholdApi:
         self,
         survey_id: int,
         access_type: str,
-        page_size: int | None = 600,
+        page_size: int = 1000
         get_sample: bool = False,
         **kwargs: bool,
     ) -> pd.DataFrame:
@@ -75,11 +75,13 @@ class HouseholdApi:
         max_item = 0
         page = 0
 
-        while total_items > max_item:
-            page += 1
-            with data_bridges_client.ApiClient(self.configuration) as api_client:
-                api_instance = data_bridges_client.IncubationApi(api_client)
-                env = self.env
+        
+        with data_bridges_client.ApiClient(self.configuration) as api_client:
+            api_instance = data_bridges_client.IncubationApi(api_client)
+            env = self.env
+            
+            while total_items > max_item:
+                page += 1
 
                 try:
                     logger.info(f"Calling get_household_survey for survey {survey_id}")
@@ -137,7 +139,6 @@ class HouseholdApi:
 
                     total_items = api_survey.total_items
                     max_item = len(api_survey.items) + max_item
-                    time.sleep(1)
 
                 except ApiException as e:
                     logger.error(
