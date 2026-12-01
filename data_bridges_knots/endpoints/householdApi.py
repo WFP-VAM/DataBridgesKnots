@@ -25,7 +25,7 @@ class HouseholdApi:
         self,
         survey_id: int,
         access_type: str,
-        page_size: int = 1000
+        page_size: int = 1000,
         get_sample: bool = False,
         **kwargs: bool,
     ) -> pd.DataFrame:
