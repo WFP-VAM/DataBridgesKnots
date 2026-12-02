@@ -24,6 +24,13 @@ permissions:
   contents: write
   pull-requests: write
 
+# Queue runs instead of overlapping them. Two runs at once (e.g. a feature PR
+# and the release PR merged seconds apart) can open a duplicate release PR with
+# a stale title, which then fails to tag when merged.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
 env:
   AWS_REGION: eu-central-1
   AWS_ACCOUNT_ID: "485262375119"
