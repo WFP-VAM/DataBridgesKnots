@@ -4,6 +4,8 @@ on:
   pull_request:
     branches:
       - main
+    # ready_for_review runs CI when a draft PR is marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches:
       - main
@@ -13,6 +15,8 @@ permissions:
 
 jobs:
   build:
+    # Skip draft PRs; always run on push to main.
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     strategy:
       matrix:
