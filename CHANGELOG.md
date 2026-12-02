@@ -7,6 +7,13 @@
 * release process, PR template, and CI improvements ([a17724e](https://github.com/WFP-VAM/DataBridgesKnots/commit/a17724e3ef738fefb7abb11d6ea364cca8cf0328))
 * update README to describe Release Please workflow ([0ac82b4](https://github.com/WFP-VAM/DataBridgesKnots/commit/0ac82b4111f89c719f813f90fd5636f5e1346cf1))
 
+## [4.2.1](https://github.com/WFP-VAM/DataBridgesKnots/compare/data-bridges-knots-v4.2.0...data-bridges-knots-v4.2.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* add comma separation in get_household_survey parameters definition ([d1e0890](https://github.com/WFP-VAM/DataBridgesKnots/commit/d1e089019cba133b3a10f769bfe70a09a5b8ade4))
+
 ## [4.2.0](https://github.com/WFP-VAM/DataBridgesKnots/compare/data-bridges-knots-v4.1.2...data-bridges-knots-v4.2.0) (2026-11-23)
 
 
