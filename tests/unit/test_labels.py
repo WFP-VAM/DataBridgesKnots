@@ -81,3 +81,23 @@ def test_return_value_labels_as_dict(sample_xlsform_df):
 def test_return_value_labels_as_json(sample_xlsform_df):
     result = get_choice_labels(sample_xlsform_df, "json")
     assert isinstance(result, str)
+
+
+def test_choice_labels_and_map_value_labels_non_zero_index():
+    from data_bridges_knots.labels import map_value_labels
+
+    xlsform = pd.DataFrame(
+        {
+            "name": ["q_skip", "q1"],
+            "choiceList": [
+                None,
+                {"choices": [{"name": "1", "label": "Yes"}, {"name": "0", "label": "No"}]},
+            ],
+        }
+    )
+    filtered = xlsform.iloc[1:].copy()
+    assert get_choice_labels(filtered) == {"q1": {"1": "Yes", "0": "No"}}
+
+    survey = pd.DataFrame({"q1": ["1", "0"]})
+    mapped = map_value_labels(survey, filtered)
+    assert mapped["q1"].tolist() == ["Yes", "No"]
