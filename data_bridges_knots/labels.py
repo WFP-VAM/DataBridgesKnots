@@ -121,9 +121,10 @@ def get_choice_labels(
                 return None
         return None
 
-    xlsform_df["choiceList"] = xlsform_df["choiceList"].apply(cast_to_dict_or_nan)
+    choice_series = xlsform_df["choiceList"].apply(cast_to_dict_or_nan)
 
-    choiceList = pd.json_normalize(xlsform_df["choiceList"])
+    choiceList = pd.json_normalize(choice_series)
+    choiceList.index = xlsform_df.index
     choiceList = choiceList.rename(columns={"name": "choice_name"})
     choiceList = choiceList.join(xlsform_df["name"]).dropna()
     choices = choiceList.explode("choices")
@@ -185,6 +186,7 @@ def map_value_labels(survey_df: pd.DataFrame, xlsform_df: pd.DataFrame) -> pd.Da
     survey_data = survey_df.convert_dtypes()
 
     choiceList = pd.json_normalize(xlsform_df["choiceList"])
+    choiceList.index = xlsform_df.index
     choiceList = choiceList.rename(columns={"name": "choice_name"})
     choiceList = choiceList.join(xlsform_df["name"]).dropna()
 

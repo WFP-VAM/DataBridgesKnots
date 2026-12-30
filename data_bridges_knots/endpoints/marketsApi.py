@@ -126,7 +126,6 @@ class MarketsApi:
 
         with data_bridges_client.ApiClient(self.configuration) as api_client:
             api_instance = data_bridges_client.MarketsApi(api_client)
-            local_names = False  # bool | If true the name of markets and regions will be localized if available (optional) (default to False)
 
             try:
                 # Get a complete list of markets in a country
